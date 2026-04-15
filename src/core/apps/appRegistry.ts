@@ -1,0 +1,83 @@
+import { ReactApp } from "@/apps/react/ReactApp";
+import { Settings, Square } from "lucide-react";
+import { SettingsApp } from "../../apps/Settings";
+
+export interface AppDefinition {
+  id: string;
+  name: string;
+  icon: React.ComponentType<{ size?: number }>;
+  component: React.ComponentType;
+  meta: {
+    framework: string;
+    description: string;
+    tech: string[];
+    patterns: string[];
+    reason: string;
+  };
+}
+
+export const appRegistry: Record<string, AppDefinition> = {
+  settings: {
+    id: "settings",
+    name: "Settings",
+    icon: Settings,
+    component: SettingsApp,
+    meta: {
+      framework: "Next.js",
+      description: "Configurações do sistema",
+      tech: ["Next.js", "TypeScript"],
+      patterns: ["Server Components", "API Routes"],
+      reason:
+        "Next.js é ideal para páginas de configuração com SSR e API integrada.",
+    },
+  },
+  "react-app": {
+    id: "react-app",
+    name: "UI Playground",
+    icon: Square,
+    component: ReactApp,
+    meta: {
+      framework: "React",
+      description:
+        "Interface dinâmica com gerenciamento de estado global",
+      tech: ["React", "Zustand", "Tailwind"],
+      patterns: [
+        "Hooks",
+        "Global State",
+        "Component Composition",
+      ],
+      reason:
+        "React foi escolhido pela flexibilidade e controle fino de estado.",
+    },
+  },
+  "vue-app": {
+    id: "vue-app",
+    name: "Realtime Panel",
+    icon: Square,
+    component: ReactApp,
+    meta: {
+      framework: "Vue",
+      description: "Painel reativo com bindings simples",
+      tech: ["Vue 3", "Composition API"],
+      patterns: ["Reactivity", "Computed"],
+      reason:
+        "Vue permite reatividade mais simples e menos boilerplate.",
+    },
+  },
+
+  "angular-app": {
+    id: "angular-app",
+    name: "Admin Dashboard",
+    icon: Square,
+    component: ReactApp,
+    meta: {
+      framework: "Angular",
+      description:
+        "Dashboard estruturado com formulários complexos",
+      tech: ["Angular", "RxJS"],
+      patterns: ["Dependency Injection", "Services"],
+      reason:
+        "Angular foi escolhido pela estrutura robusta e escalabilidade.",
+    },
+  },
+};
