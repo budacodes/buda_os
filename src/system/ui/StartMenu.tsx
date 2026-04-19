@@ -6,6 +6,7 @@ import { useI18n } from "@/system/hooks/useI18n";
 import { AnimatePresence, motion } from "framer-motion";
 import { SiGithub, SiYoutubemusic } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
+import Image from "next/image";
 
 export function StartMenu() {
   const startOpen = useSystemStore((s) => s.startOpen);
@@ -35,15 +36,41 @@ export function StartMenu() {
               damping: 25,
             }}
             className='
-              absolute bottom-14 left-2
-              w-[40vw] h-[85vh]
-              bg-zinc-900/95 backdrop-blur-xl
-              border border-zinc-700
-              rounded-xl shadow-2xl
-              flex overflow-hidden
+            absolute bottom-14 left-2
+            w-[40vw] h-[85vh]
+            bg-zinc-900/95 backdrop-blur-xl
+            border border-zinc-700
+            rounded-xl shadow-2xl
+            flex overflow-hidden
             '>
             {/* COLUNA APPS */}
             <div className='w-1/2 p-4 flex flex-col gap-2 overflow-auto'>
+              <div className='pb-4 flex w-full gap-2 items-center border-b border-zinc-700'>
+                <Image
+                  src='/user.jpeg'
+                  alt='User'
+                  width={48}
+                  height={48}
+                  className='rounded-full'
+                />
+
+                <div className='flex flex-col'>
+                  <div className='flex flex-row'>
+                    <span className='text-md font-bold text-white'>
+                      Marcio Câmara
+                    </span>
+
+                    <span className='ml-1 font-normal text-zinc-400 text-md'>
+                      (Buda)
+                    </span>
+                  </div>
+
+                  <span className='ml-1 font-normal text-zinc-400 text-sm'>
+                    marciocamarajr@gmail.com
+                  </span>
+                </div>
+              </div>
+
               <h2 className='text-sm text-zinc-400 mb-2'>
                 {t("startMenu.apps")}
               </h2>
@@ -114,10 +141,6 @@ export function StartMenu() {
                 />
                 Youtube Music
               </a>
-
-              {/* <div className='bg-zinc-800 p-3 rounded text-xs text-zinc-400'>
-                Seu hub pessoal dentro do OS 🚀
-              </div> */}
             </div>
           </motion.div>
         </motion.div>

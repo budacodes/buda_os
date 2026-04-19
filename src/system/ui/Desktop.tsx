@@ -21,28 +21,39 @@ export function Desktop() {
       style={{
         backgroundImage: `url(${wallpaper.value})`,
       }}>
-      <div
-        className={`cursor-pointer w-24 text-center rounded-md p-2 transition select-none ${
-          selected === "files"
-            ? "bg-purple-600 border border-purple-500"
-            : "hover:bg-white/10"
-        } active:bg-purple-600`}
-        style={{ WebkitTapHighlightColor: "transparent" }}
-        onClick={(e) => {
-          e.stopPropagation();
-          setSelected("files");
-        }}
-        onDoubleClick={() =>
-          openWindow({
-            appId: "react-app",
-            title: app.name,
-          })
-        }>
-        <div className='text-4xl flex justify-center'>
-          <Icon size={32} />
-        </div>
+      <div className='flex flex-col flex-wrap h-full gap-4'>
+        {Object.entries(appRegistry).map(([appId, app]) => {
+          const Icon = app.icon;
 
-        <span>{app.name}</span>
+          return (
+            <div
+              key={appId}
+              className={`cursor-pointer w-24 text-center rounded-md p-2 transition select-none ${
+                selected === appId
+                  ? "bg-purple-600 border border-purple-500"
+                  : "hover:bg-white/10"
+              } active:bg-purple-600`}
+              style={{
+                WebkitTapHighlightColor: "transparent",
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                setSelected(appId);
+              }}
+              onDoubleClick={() =>
+                openWindow({
+                  appId,
+                  title: app.name,
+                })
+              }>
+              <div className='text-4xl flex justify-center'>
+                <Icon size={32} />
+              </div>
+
+              <span>{app.name}</span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

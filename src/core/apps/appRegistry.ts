@@ -1,5 +1,6 @@
 import { ReactApp } from "@/apps/react/ReactApp";
 import { Settings, Square } from "lucide-react";
+import { LuSquareKanban } from "react-icons/lu";
 import { SettingsApp } from "../../apps/Settings";
 
 export interface AppDefinition {
@@ -33,8 +34,8 @@ export const appRegistry: Record<string, AppDefinition> = {
   },
   "react-app": {
     id: "react-app",
-    name: "UI Playground",
-    icon: Square,
+    name: "ZenBan",
+    icon: LuSquareKanban,
     component: ReactApp,
     meta: {
       framework: "React",
