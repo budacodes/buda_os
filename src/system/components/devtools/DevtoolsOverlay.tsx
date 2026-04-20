@@ -1,7 +1,7 @@
 "use client";
 
 import { useSystemStore } from "@/store/useSystemStore";
-import { appRegistry } from "@/core/apps/appRegistry";
+import { appRegistry } from "@/core/registry/appRegistry";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function DevtoolsOverlay() {

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSystemStore } from "@/store/useSystemStore";
-import { appRegistry } from "@/core/apps/appRegistry";
+import { appRegistry } from "@/core/registry/appRegistry";
 
 export function InspectorOverlay() {
   const devtoolsOpen = useSystemStore(

@@ -1,6 +1,6 @@
 "use client";
 
-import { appRegistry } from "@/core/apps/appRegistry";
+import { appRegistry } from "@/core/registry/appRegistry";
 import { useSystemStore } from "@/store/useSystemStore";
 import { AnimatePresence, motion } from "framer-motion";
 import { Copy, Minus, Square, X } from "lucide-react";

@@ -24,3 +24,18 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@layer base {
+  /* Esconde as setas do input number no Chrome, Safari, Edge e Opera */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Esconde no Firefox */
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield; /* Adicionado para compatibilidade moderna */
+  }
+}

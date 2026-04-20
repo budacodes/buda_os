@@ -1,0 +1,36 @@
+.
+├── app
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── apps
+│   ├── Settings
+│   │   └── index.tsx
+│   └── ZenBan
+│       └── index.tsx
+├── core
+│   └── registry
+│       └── appRegistry.ts
+├── i18n
+│   ├── index.ts
+│   └── translations.ts
+├── store
+│   └── useSystemStore.ts
+├── system
+│   ├── components
+│   │   ├── Desktop.tsx
+│   │   ├── DevtoolsFAB.tsx
+│   │   ├── DevtoolsOverlay.tsx
+│   │   ├── InspectorOverlay.tsx
+│   │   ├── LocaleToggle.tsx
+│   │   ├── StartMenu.tsx
+│   │   ├── Taskbar.tsx
+│   │   └── WindowManager.tsx
+│   ├── hooks
+│   │   ├── useI18n.tsx
+│   │   └── useLocaleSync.tsx
+│   └── services
+└── treesrc.txt
+
+13 directories, 21 files

@@ -1,7 +1,9 @@
-import { ReactApp } from "@/apps/react/ReactApp";
-import { Settings, Square } from "lucide-react";
+import { ReactApp } from "@/apps/zenban";
+import { Palette, Settings, Square } from "lucide-react";
 import { LuSquareKanban } from "react-icons/lu";
-import { SettingsApp } from "../../apps/Settings";
+import { SettingsApp } from "../../apps/settings";
+import AngularPaint from "../../apps/_angular/_angular";
+import VanillaPaint from "../../apps/dharmadraw";
 
 export interface AppDefinition {
   id: string;
@@ -51,6 +53,36 @@ export const appRegistry: Record<string, AppDefinition> = {
         "React foi escolhido pela flexibilidade e controle fino de estado.",
     },
   },
+  "vanilla-app": {
+    id: "vanilla-app",
+    name: "DharmaDraw",
+    icon: Palette,
+    component: VanillaPaint,
+    meta: {
+      framework: "Vanilla",
+      description: "lorem ipsum",
+      tech: ["HTML", "CSS", "Javascript"],
+      patterns: ["Dependency Injection", "Services"],
+      reason:
+        "Angular foi escolhido pela estrutura robusta e escalabilidade.",
+    },
+  },
+  "angular-app": {
+    id: "angular-app",
+    name: "angular-app",
+    icon: Square,
+    component: AngularPaint,
+    meta: {
+      framework: "Angular",
+      description:
+        "Dashboard estruturado com formulários complexos",
+      tech: ["Angular", "RxJS"],
+      patterns: ["Dependency Injection", "Services"],
+      reason:
+        "Angular foi escolhido pela estrutura robusta e escalabilidade.",
+    },
+  },
+
   "vue-app": {
     id: "vue-app",
     name: "Realtime Panel",
@@ -65,20 +97,6 @@ export const appRegistry: Record<string, AppDefinition> = {
         "Vue permite reatividade mais simples e menos boilerplate.",
     },
   },
-
-  "angular-app": {
-    id: "angular-app",
-    name: "Admin Dashboard",
-    icon: Square,
-    component: ReactApp,
-    meta: {
-      framework: "Angular",
-      description:
-        "Dashboard estruturado com formulários complexos",
-      tech: ["Angular", "RxJS"],
-      patterns: ["Dependency Injection", "Services"],
-      reason:
-        "Angular foi escolhido pela estrutura robusta e escalabilidade.",
-    },
-  },
+  // adicionar jogos por exemplo usando o P5JS
+  // adicionar algo que faça sentido usando Three.JS
 };

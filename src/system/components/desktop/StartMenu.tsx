@@ -1,6 +1,6 @@
 "use client";
 
-import { appRegistry } from "@/core/apps/appRegistry";
+import { appRegistry } from "@/core/registry/appRegistry";
 import { useSystemStore } from "@/store/useSystemStore";
 import { useI18n } from "@/system/hooks/useI18n";
 import { AnimatePresence, motion } from "framer-motion";

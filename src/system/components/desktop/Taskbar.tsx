@@ -1,9 +1,11 @@
 "use client";
 
+// TODO: verificar pq tooltip fica abaixo da janela e implementar tooltip no dharmadraw
+
+import { appRegistry } from "@/core/registry/appRegistry";
 import { useSystemStore } from "@/store/useSystemStore";
+import { LocaleToggle } from "@/system/components/controls/LocaleToggle";
 import Image from "next/image";
-import { appRegistry } from "../../core/apps/appRegistry";
-import { LocaleToggle } from "./LocaleToggle";
 
 export function Taskbar() {
   const windows = useSystemStore((s) => s.windows);
@@ -32,11 +34,11 @@ export function Taskbar() {
           className='absolute bottom-full left-1/2 -translate-x-1/2 mb-2 
     px-2 py-1 text-md rounded bg-black text-white 
     opacity-0 group-hover:opacity-100 
-    pointer-events-none transition whitespace-nowrap'>
+    pointer-events-none transition whitespace-nowrap z-999'>
           Iniciar
           <span
             className='absolute top-full left-1/2 -translate-x-1/2 
-    w-2 h-2 bg-black rotate-45'
+    w-2 h-2 bg-black rotate-45 z-999'
           />
         </span>
       </div>
